@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fossentra | Institutional AI Infrastructure & GPU Investment Platform</title>
+  <meta name="description" content="Fossentra delivers institutional AI infrastructure and GPU capacity exposure through a disciplined, risk-aware investment model backed by data center and energy relationships." />
+  <style>
+    :root {
+      --bg-dark: #0b1320;
+      --bg-dark-2: #111c2f;
+      --bg-light: #f4f8fc;
+      --bg-white: #ffffff;
+      --text-dark: #0e1b2f;
+      --text-light: #e8f1ff;
+      --muted-dark: #8ea0be;
+      --muted-light: #4b5d78;
+      --accent-1: #00d7ff;
+      --accent-2: #00c6a8;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      --container: min(1200px, 92vw);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 14px; }
+    p { margin: 0 0 12px; }
+    .container { width: var(--container); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(17, 29, 52, 0.08);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #0f1f36;
+      text-transform: uppercase;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: #1a2b47;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lang-select {
+      border: 1px solid rgba(16, 34, 58, 0.15);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      background: #fff;
+      font-weight: 600;
+      color: #10233d;
+      outline: none;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #10233d 50%), linear-gradient(135deg, #10233d 50%, transparent 50%);
+      background-position: calc(100% - 20px) calc(50% - 2px), calc(100% - 14px) calc(50% - 2px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      min-width: 130px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #052633;
+      box-shadow: 0 10px 25px rgba(0, 215, 255, 0.35);
+    }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.34);
+      color: var(--text-light);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(16, 34, 58, 0.2);
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #10233d;
+      position: relative;
+      content: "";
+      transition: 0.3s;
+    }
+    .burger span::before { position: absolute; top: -6px; }
+    .burger span::after { position: absolute; top: 6px; }
+
+    .section {
+      padding: 90px 0;
+      position: relative;
+    }
+    .light { background: var(--bg-light); color: var(--text-dark); }
+    .dark {
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(0, 215, 255, 0.12), transparent 50%), var(--bg-dark);
+      color: var(--text-light);
+    }
+    .dark p { color: #d7e6ff; }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 215, 255, 0.14);
+      color: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .hero-copy p { font-size: 1.03rem; color: #1f3555; }
+    .dark .hero-copy p { color: #cfe0fb; }
+    .lead-form {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .lead-form h3 { color: #112744; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; margin-bottom: 6px; color: #233958; font-weight: 600; }
+    .field input {
+      width: 100%;
+      border: 1px solid #c6d7ee;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+    }
+    .error { color: #d03142; font-size: 0.88rem; min-height: 18px; }
+    .disclaimer { font-size: 0.83rem; color: #5a6d89; margin-top: 10px; }
+
+    .kpis, .cards-4, .cards-6, .review-grid, .faq-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .kpis, .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 26px; }
+    .cards-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .light .card {
+      background: #fff;
+      border: 1px solid #d7e3f4;
+    }
+    .metric-num { font-size: 2rem; font-weight: 800; color: #0b3554; }
+    .light .metric-num { color: #0d2a49; }
+    .dark .metric-num { color: #73ebff; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .thesis-list li { margin-bottom: 12px; }
+
+    .diagram {
+      background: linear-gradient(165deg, #0f2844, #12345b);
+      border-radius: 22px;
+      min-height: 300px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: #062733; border-color: transparent; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step { background: #fff; border-radius: 18px; padding: 18px; border: 1px solid #dce7f5; }
+
+    .mini-report {
+      background: linear-gradient(140deg, #edf6ff, #fff);
+      border: 1px solid #d6e5f8;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg, #d5f8ff, #d0fbe8);
+      color: #08304f;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .badge { font-size: 0.72rem; font-weight: 700; color: #0a5f42; background: #dbf9eb; padding: 4px 8px; border-radius: 999px; }
+
+    .faq-item {
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+    }
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      text-align: left;
+      font-weight: 700;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .faq-a { display: none; padding: 0 14px 14px; color: #d8e7ff; }
+
+    .seo-block { margin-top: 24px; }
+
+    footer { padding: 40px 0; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .footer-links button, .footer-links a {
+      color: #c9dcff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-right: 12px;
+      font-size: 0.95rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 24px;
+    }
+    .modal-content {
+      background: #fff;
+      max-width: 780px;
+      width: 100%;
+      border-radius: 20px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head { padding: 16px 20px; border-bottom: 1px solid #dde8f8; display: flex; justify-content: space-between; }
+    .modal-body { padding: 16px 20px; overflow-y: auto; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .kpis, .cards-4, .cards-6, .review-grid, .steps { grid-template-columns: 1fr 1fr; }
+      nav {
+        position: absolute;
+        top: 70px;
+        right: 4vw;
+        left: 4vw;
+        background: #fff;
+        border-radius: 18px;
+        padding: 12px;
+        box-shadow: var(--shadow);
+        display: none;
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; }
+      .burger { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .kpis, .cards-4, .cards-6, .review-grid, .steps { grid-template-columns: 1fr; }
+      .header-actions .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">FOSSENTRA</div>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#hero" data-i18n="nav_home">Home</a></li>
+          <li><a href="#thesis" data-i18n="nav_thesis">Thesis</a></li>
+          <li><a href="#metrics" data-i18n="nav_metrics">Metrics</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <select id="languageSelect" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+        </select>
+        <a href="#contact"><button class="btn" data-i18n="book_call">Book Consultation</button></a>
+        <button class="burger" id="burgerBtn" aria-label="menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section light" id="hero">
+    <div class="container">
+      <div class="hero-grid reveal">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="hero_tag">Institutional AI Infrastructure Strategy</span>
+          <h1 data-i18n="hero_title">Institutional Exposure to AI Infrastructure & GPU Capacity — Structured for Long-Term Capital</h1>
+          <p data-i18n="hero_p1">Artificial intelligence infrastructure is evolving into a strategic capital category that behaves more like digital logistics than speculative software. Demand for model training, inference serving, and enterprise AI deployment has created persistent demand for high-density compute environments, and that demand is increasingly tied to physical constraints across energy, real estate, and hardware procurement. For institutional investors, this shift creates a measurable opportunity to gain exposure to the economic layer beneath AI applications.</p>
+          <p data-i18n="hero_p2">GPU supply remains structurally constrained because manufacturing lead times, advanced packaging capacity, and data center retrofit cycles cannot instantly match the pace of model scaling. Capital therefore does not simply chase software multiples; it increasingly seeks durable ownership and access rights around compute throughput, rack-level power, and contracted infrastructure capacity. This trend turns compute into an infrastructure asset with identifiable utilization economics.</p>
+          <p data-i18n="hero_p3">In this environment, infrastructure quality and risk governance become decisive. Investors need frameworks that evaluate counterparty concentration, procurement discipline, utilization resilience, and energy-price sensitivity. Exposure should be structured to prioritize downside control during market volatility while preserving participation in long-duration demand growth for AI workloads.</p>
+          <p data-i18n="hero_p4">Fossentra is positioned to serve this requirement through a disciplined allocation model focused on institutional process: structured capacity mapping, risk-regime calibration, and transparent reporting. Our objective is not narrative momentum, but repeatable infrastructure-linked returns built on measurable operational signals and long-horizon capital stewardship.</p>
+        </div>
+        <div class="lead-form">
+          <h3 data-i18n="form_title">Request Investor Consultation</h3>
+          <div class="field"><label data-i18n="full_name">Full Name</label><input id="name" data-i18n-placeholder="ph_name" placeholder="Your full name" /></div>
+          <div class="error" id="nameError"></div>
+          <div class="field"><label data-i18n="email">Professional Email</label><input id="email" data-i18n-placeholder="ph_email" placeholder="name@institution.com" /></div>
+          <div class="error" id="emailError"></div>
+          <div class="field"><label data-i18n="phone">Phone Number</label><input id="phone" data-i18n-placeholder="ph_phone" placeholder="+1 000 000 0000" /></div>
+          <div class="error" id="phoneError"></div>
+          <button class="btn" id="submitBtn" data-i18n="submit">Submit Request</button>
+          <div class="error" id="submitMsg"></div>
+          <p class="disclaimer" data-i18n="risk_disclaimer">Risk disclaimer: Infrastructure allocations involve market, liquidity, and operational risk. Past performance does not guarantee future results. Fossentra provides information for professional evaluation and does not constitute personalized investment advice.</p>
+        </div>
+      </div>
+
+      <div class="kpis reveal">
+        <div class="card"><div class="metric-num">$2.4B+</div><p data-i18n="kpi1">Addressable AI infrastructure pipeline monitored across partner channels.</p></div>
+        <div class="card"><div class="metric-num">140+</div><p data-i18n="kpi2">GPU and data center counterparties screened through operational criteria.</p></div>
+        <div class="card"><div class="metric-num">24/7</div><p data-i18n="kpi3">Signal surveillance for utilization, pricing, and capacity risk indicators.</p></div>
+        <div class="card"><div class="metric-num">5</div><p data-i18n="kpi4">Regional infrastructure corridors mapped for scalable compute allocation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="market">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="market_tag">Market Context</span>
+      <h2 data-i18n="market_title">AI Compute Demand Is Accelerating Faster Than Physical Capacity Can Scale</h2>
+      <p data-i18n="market_p1">Global AI demand has moved beyond isolated model labs into enterprise production workflows, creating sustained baseline compute usage rather than temporary experimentation spikes. As organizations deploy retrieval systems, copilots, multimodal pipelines, and embedded inference layers, utilization profiles shift from one-off training bursts toward ongoing capacity draw. This behavior changes the investment framework: the core bottleneck is no longer model novelty, but dependable access to high-performance compute.</p>
+      <p data-i18n="market_p2">GPU bottlenecks are reinforced by hard constraints in foundry output, advanced packaging, cooling architecture, and lead times for high-density deployment. Simultaneously, power availability and grid interconnection timelines create additional constraints that cannot be solved by software optimization alone. Institutional capital is consequently moving upstream into infrastructure ownership, long-term capacity rights, and energy-backed compute arrangements to reduce exposure to spot market dislocation.</p>
+      <p data-i18n="market_p3">For investors, the practical implication is clear: AI infrastructure increasingly behaves like a strategic hybrid between digital utility and industrial capacity. Capital frameworks that integrate procurement discipline, energy economics, and counterparty quality can capture structural demand while avoiding the fragility associated with purely narrative allocations.</p>
+      <div class="cards-4" style="margin-top:20px">
+        <div class="card"><h4 data-i18n="insight1_t">Demand Expansion</h4><p data-i18n="insight1_b">Enterprise inference workloads are compounding across sectors, increasing baseline compute consumption.</p></div>
+        <div class="card"><h4 data-i18n="insight2_t">Hardware Scarcity</h4><p data-i18n="insight2_b">Top-tier accelerator availability remains constrained by manufacturing and deployment lag.</p></div>
+        <div class="card"><h4 data-i18n="insight3_t">Energy Pressure</h4><p data-i18n="insight3_b">Capacity growth is directly linked to power contracting quality and regional grid reliability.</p></div>
+        <div class="card"><h4 data-i18n="insight4_t">Capital Rotation</h4><p data-i18n="insight4_b">Institutional allocators are increasingly targeting infrastructure-linked AI exposure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="thesis">
+    <div class="container reveal two-col">
+      <div>
+        <span class="eyebrow" data-i18n="thesis_tag">Investment Thesis</span>
+        <h2 data-i18n="thesis_title">A Structured Model for Institutional Compute Exposure</h2>
+        <ul class="thesis-list">
+          <li data-i18n="th1">Compute infrastructure is evolving into a strategic productivity utility with recurring enterprise dependence.</li>
+          <li data-i18n="th2">Supply-side frictions create pricing power for controlled, contracted, and efficiently deployed capacity.</li>
+          <li data-i18n="th3">Energy-linked capacity access improves resilience versus pure spot-market GPU procurement.</li>
+          <li data-i18n="th4">Risk bands and allocation governance help preserve capital through cyclical AI narrative shifts.</li>
+          <li data-i18n="th5">Counterparty selection and utilization discipline distinguish durable infrastructure returns from hype-led exposure.</li>
+          <li data-i18n="th6">Transparent reporting frameworks support institutional due diligence and fiduciary oversight.</li>
+        </ul>
+      </div>
+      <div class="diagram" aria-label="schematic">
+        <svg width="100%" viewBox="0 0 520 280" role="img" aria-label="Institutional compute exposure schematic">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00d7ff"/><stop offset="100%" stop-color="#00c6a8"/></linearGradient></defs>
+          <rect x="30" y="25" width="150" height="60" rx="16" fill="url(#g)" /><text x="60" y="62" fill="#062733" font-size="16" font-weight="700">Signals</text>
+          <rect x="195" y="110" width="140" height="60" rx="16" fill="#d9ebff" /><text x="220" y="146" fill="#0c2949" font-size="16" font-weight="700">Risk Engine</text>
+          <rect x="350" y="195" width="140" height="60" rx="16" fill="url(#g)" /><text x="375" y="232" fill="#062733" font-size="16" font-weight="700">Allocation</text>
+          <line x1="180" y1="55" x2="195" y2="126" stroke="#92cfff" stroke-width="4" />
+          <line x1="335" y1="140" x2="350" y2="225" stroke="#92cfff" stroke-width="4" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="advantages">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="adv_tag">Competitive Advantages</span>
+      <h2 data-i18n="adv_title">Execution Discipline Designed for Institutional Capital</h2>
+      <div class="cards-6">
+        <div class="card"><h4 data-i18n="adv1_t">Structured Allocation</h4><p data-i18n="adv1_b">Position sizing is linked to liquidity and utilization metrics, not momentum headlines.</p></div>
+        <div class="card"><h4 data-i18n="adv2_t">Risk Regime Model</h4><p data-i18n="adv2_b">Market states and volatility regimes inform dynamic exposure controls.</p></div>
+        <div class="card"><h4 data-i18n="adv3_t">Data Discipline</h4><p data-i18n="adv3_b">Multi-source validation reduces noise and supports institutional reporting confidence.</p></div>
+        <div class="card"><h4 data-i18n="adv4_t">Energy Awareness</h4><p data-i18n="adv4_b">Capacity evaluation includes power cost, interconnection risk, and contract durability.</p></div>
+        <div class="card"><h4 data-i18n="adv5_t">Counterparty Discipline</h4><p data-i18n="adv5_b">Operational quality, execution history, and legal reliability drive partner selection.</p></div>
+        <div class="card"><h4 data-i18n="adv6_t">Institutional Reporting</h4><p data-i18n="adv6_b">Periodic transparency around allocation bands, drawdown controls, and utilization metrics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="metrics">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="metrics_tag">Live Metrics</span>
+      <h2 data-i18n="metrics_title">Operational Monitoring Across Core Infrastructure Inputs</h2>
+      <div class="kpis">
+        <div class="card"><div class="metric-num counter" data-target="186000">0</div><p data-i18n="m1">GPU units tracked</p></div>
+        <div class="card"><div class="metric-num counter" data-target="82">0</div><p data-i18n="m2">Data center relationships</p></div>
+        <div class="card"><div class="metric-num counter" data-target="940">0</div><p data-i18n="m3">Capacity (MW) mapped</p></div>
+        <div class="card"><div class="metric-num counter" data-target="93">0</div><p data-i18n="m4">Utilization rate (%)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="stack">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="stack_tag">Infrastructure Stack</span>
+      <h2 data-i18n="stack_title">Multi-Layer Framework for Compute-Linked Allocation Decisions</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="hardware" data-i18n="tab_hardware">Hardware</button>
+        <button class="tab-btn" data-tab="dc" data-i18n="tab_dc">Data Centers</button>
+        <button class="tab-btn" data-tab="energy" data-i18n="tab_energy">Energy</button>
+        <button class="tab-btn" data-tab="signals" data-i18n="tab_signals">Market Signals</button>
+        <button class="tab-btn" data-tab="macro" data-i18n="tab_macro">Macro Overlay</button>
+      </div>
+      <div id="hardware" class="tab-panel active"><p data-i18n="stack_hardware">Hardware analysis covers performance density, delivery timelines, deployment readiness, and lifecycle economics to prevent allocation into capacity that cannot be monetized under real workload conditions.</p></div>
+      <div id="dc" class="tab-panel"><p data-i18n="stack_dc">Data center screening evaluates cooling architecture, reliability history, operator quality, and expansion feasibility to prioritize resilient facilities over purely opportunistic supply claims.</p></div>
+      <div id="energy" class="tab-panel"><p data-i18n="stack_energy">Energy assessment includes pricing structure, contract duration, curtailment risk, and regional grid stability because sustainable compute returns require stable power economics.</p></div>
+      <div id="signals" class="tab-panel"><p data-i18n="stack_signals">Market signals integrate utilization trends, lease dynamics, and procurement friction indicators to identify whether capacity tightness is transitory or structurally persistent.</p></div>
+      <div id="macro" class="tab-panel"><p data-i18n="stack_macro">Macro overlay incorporates rate regimes, credit conditions, and enterprise spending trajectories, aligning infrastructure exposure with broad capital market risk context.</p></div>
+    </div>
+  </section>
+
+  <section class="section light" id="model">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="op_tag">Operational Model</span>
+      <h2 data-i18n="op_title">Signal-to-Allocation Process</h2>
+      <div class="steps">
+        <div class="step"><h3 data-i18n="step1_t">1. Signal Intake</h3><p data-i18n="step1_b">Capacity data, utilization patterns, and procurement signals are normalized into a decision-ready pipeline.</p></div>
+        <div class="step"><h3 data-i18n="step2_t">2. Risk Allocation</h3><p data-i18n="step2_b">Exposure is set by predefined risk bands, liquidity filters, and concentration controls tailored for institutional portfolios.</p></div>
+        <div class="step"><h3 data-i18n="step3_t">3. Review & Reporting</h3><p data-i18n="step3_b">Positions are reviewed against performance attribution and risk diagnostics, then delivered through clear reporting protocols.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="risk">
+    <div class="container reveal two-col">
+      <div>
+        <span class="eyebrow" data-i18n="risk_tag">Risk & Governance</span>
+        <h2 data-i18n="risk_title">Capital Preservation Through Defined Governance Controls</h2>
+        <h3 data-i18n="do_title">What We Do</h3>
+        <p data-i18n="do_p">We implement drawdown-aware sizing, liquidity buffers, allocation bands, and scenario testing across procurement, energy cost, and utilization shocks. Governance routines include periodic risk committee review, exposure caps by corridor, and transparent exception logging.</p>
+      </div>
+      <div>
+        <h3 data-i18n="avoid_title">What We Avoid</h3>
+        <p data-i18n="avoid_p">We avoid concentration in unverified counterparties, unsecured capacity claims, and return assumptions dependent on uninterrupted expansion narratives. We do not rely on opaque leverage structures or undisciplined illiquidity terms that conflict with institutional risk mandates.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="case">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="case_tag">Case Snapshot</span>
+      <h2 data-i18n="case_title">Illustrative Capacity Repricing Scenario</h2>
+      <div class="mini-report">
+        <p data-i18n="case_p">During a period of accelerated enterprise inference onboarding, regional GPU lease rates increased while power-constrained facilities experienced delayed expansion. A structured allocation approach emphasizing contracted capacity, diversified facilities, and tight counterparty thresholds captured pricing upside while limiting exposure to facilities with fragile operating margins. This snapshot demonstrates how disciplined infrastructure selection can improve risk-adjusted outcomes relative to reactive spot-market positioning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="moat">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="moat_tag">Structural Moat</span>
+      <h2 data-i18n="moat_title">Durable Advantage Through Procurement, Infrastructure, and Energy Positioning</h2>
+      <p data-i18n="moat_p1">Our procurement edge is built on disciplined vendor screening and timeline realism, reducing exposure to headline capacity that cannot be deployed at economic scale. Infrastructure moat development depends on repeated execution with operators capable of supporting high-density workloads under strict uptime standards. Energy contracts further widen defensibility by improving forecasting confidence and shielding portfolios from abrupt cost dislocations.</p>
+      <p data-i18n="moat_p2">As AI adoption deepens, long-term capacity positioning becomes a strategic differentiator. Investors with structured access to resilient compute corridors are better positioned to participate in durable demand expansion while managing downside from supply shocks and cyclic volatility. Fossentra focuses on this intersection of infrastructure quality, risk governance, and capital discipline.</p>
+    </div>
+  </section>
+
+  <section class="section light" id="reviews">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="rev_tag">Investor Reviews</span>
+      <h2 data-i18n="rev_title">Feedback From Professional Capital Partners</h2>
+      <div class="review-grid">
+        <div class="card"><div class="avatar">AL</div><span class="badge" data-i18n="verified">VERIFIED</span><p data-i18n="rev1">“The depth of infrastructure diligence is rare. Their framework translated technical compute constraints into portfolio-level risk controls our committee could actually evaluate.”</p></div>
+        <div class="card"><div class="avatar">MR</div><span class="badge" data-i18n="verified">VERIFIED</span><p data-i18n="rev2">“Fossentra’s reporting discipline and counterparty screening gave us confidence to engage in a segment where operational detail matters more than narrative momentum.”</p></div>
+        <div class="card"><div class="avatar">SV</div><span class="badge" data-i18n="verified">VERIFIED</span><p data-i18n="rev3">“They positioned compute exposure as infrastructure with measurable economics, not speculative hype. That alignment was decisive for our allocation process.”</p></div>
+        <div class="card"><div class="avatar">JP</div><span class="badge" data-i18n="verified">VERIFIED</span><p data-i18n="rev4">“The energy-aware approach materially improved our understanding of long-term return durability across AI capacity corridors.”</p></div>
+        <div class="card"><div class="avatar">NC</div><span class="badge" data-i18n="verified">VERIFIED</span><p data-i18n="rev5">“Their scenario framing around utilization, pricing, and liquidity gave us a robust base case and a realistic downside map.”</p></div>
+        <div class="card"><div class="avatar">DT</div><span class="badge" data-i18n="verified">VERIFIED</span><p data-i18n="rev6">“Institutional tone, substantive analysis, and clear governance standards. Exactly what serious infrastructure capital requires.”</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="faq">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="faq_tag">FAQ</span>
+      <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+      <div class="faq-item"><button class="faq-q">1. <span data-i18n="faq1_q">What type of investors does Fossentra serve?</span></button><div class="faq-a" data-i18n="faq1_a">We primarily engage professional and institutional investors requiring structured infrastructure exposure, detailed diligence standards, and formal reporting practices.</div></div>
+      <div class="faq-item"><button class="faq-q">2. <span data-i18n="faq2_q">Is this direct hardware ownership or structured exposure?</span></button><div class="faq-a" data-i18n="faq2_a">Our model focuses on structured compute infrastructure exposure, balancing opportunity and risk through disciplined allocation design and governance.</div></div>
+      <div class="faq-item"><button class="faq-q">3. <span data-i18n="faq3_q">How is risk managed in volatile AI cycles?</span></button><div class="faq-a" data-i18n="faq3_a">We use drawdown-aware sizing, allocation bands, liquidity controls, and scenario testing to reduce sensitivity to abrupt narrative reversals.</div></div>
+      <div class="faq-item"><button class="faq-q">4. <span data-i18n="faq4_q">Why is energy analysis central to your process?</span></button><div class="faq-a" data-i18n="faq4_a">Power availability, pricing, and contract quality are core determinants of sustainable compute economics and therefore long-term return durability.</div></div>
+      <div class="faq-item"><button class="faq-q">5. <span data-i18n="faq5_q">How often are reports delivered?</span></button><div class="faq-a" data-i18n="faq5_a">Reporting cadence is defined during onboarding and typically includes periodic operational updates and risk-focused performance summaries.</div></div>
+      <div class="faq-item"><button class="faq-q">6. <span data-i18n="faq6_q">What is the consultation process?</span></button><div class="faq-a" data-i18n="faq6_a">After submission, our team performs qualification, schedules a strategy session, and presents fit analysis aligned with your allocation objectives.</div></div>
+      <div class="faq-item"><button class="faq-q">7. <span data-i18n="faq7_q">Do you provide guarantees?</span></button><div class="faq-a" data-i18n="faq7_a">No. Infrastructure and market outcomes are uncertain. We emphasize risk governance and transparency rather than return guarantees.</div></div>
+      <div class="faq-item"><button class="faq-q">8. <span data-i18n="faq8_q">Can international investors participate?</span></button><div class="faq-a" data-i18n="faq8_a">Yes, subject to jurisdictional compliance, suitability review, and onboarding requirements.</div></div>
+    </div>
+  </section>
+
+  <section class="section light" id="contact">
+    <div class="container reveal">
+      <span class="eyebrow" data-i18n="cta_tag">Final CTA</span>
+      <h2 data-i18n="cta_title">Position Capital for the Infrastructure Layer of the AI Economy</h2>
+      <p data-i18n="cta_p">If your mandate seeks resilient exposure to AI growth through physical compute capacity, disciplined risk governance, and institutional-grade reporting, request a consultation. We will evaluate strategic fit, discuss infrastructure corridors, and outline a framework aligned with long-term capital preservation and measured participation in structural demand expansion.</p>
+      <div class="lead-form" style="margin-top:14px">
+        <h3 data-i18n="form_title">Request Investor Consultation</h3>
+        <div class="field"><label data-i18n="full_name">Full Name</label><input id="name2" data-i18n-placeholder="ph_name" placeholder="Your full name" /></div>
+        <div class="field"><label data-i18n="email">Professional Email</label><input id="email2" data-i18n-placeholder="ph_email" placeholder="name@institution.com" /></div>
+        <div class="field"><label data-i18n="phone">Phone Number</label><input id="phone2" data-i18n-placeholder="ph_phone" placeholder="+1 000 000 0000" /></div>
+        <button class="btn" id="submitBtn2" data-i18n="submit">Submit Request</button>
+      </div>
+
+      <div class="seo-block">
+        <h3>AI Infrastructure Investment Strategy</h3>
+        <p>AI infrastructure investment strategy has shifted from speculative exposure to disciplined capital deployment across physical compute systems. Investors evaluating this segment must assess throughput economics, deployment timelines, and power-linked operating constraints instead of relying on software valuation proxies. A robust strategy typically integrates hardware availability, data center quality, energy contracts, utilization assumptions, and counterparty execution reliability into a single decision architecture. This approach allows portfolio managers to distinguish between transient pricing dislocations and durable structural demand for compute capacity. As enterprises operationalize AI models across customer service, document intelligence, process automation, and analytics workloads, recurring inference demand increases baseline infrastructure use. For institutional allocators, this creates an investable profile that resembles mission-critical digital utility exposure. The central objective is to build participation in long-horizon AI adoption while maintaining drawdown controls, liquidity awareness, and reporting transparency. Fossentra’s framework is designed around this reality: capture compounding demand in AI infrastructure while minimizing fragility from narrative-driven cycles through governance, risk bands, and operational evidence.</p>
+        <h3>GPU Capacity as a Structural Asset Class</h3>
+        <p>GPU capacity as a structural asset class reflects the persistent mismatch between compute demand and scalable supply. Advanced accelerators require complex fabrication, packaging, logistics, and facility-level deployment readiness, creating bottlenecks that do not resolve quickly. In parallel, high-density facilities need reliable power procurement, thermal design, and operator competence, which adds an additional layer of real-asset constraint. These factors transform capacity access into an economic moat, particularly when contracts and counterparties are resilient through volatility. Institutional investors increasingly treat this segment as an infrastructure allocation rather than a thematic trade because return durability is linked to utilization and contract quality, not solely market sentiment. Capital discipline is critical: effective exposure requires concentration limits, stress testing, and rigorous diligence across operating partners. By evaluating capacity corridors through both technical and financial lenses, investors can build a more durable compute exposure profile. This methodology supports long-term participation in AI growth while respecting fiduciary standards around transparency, downside protection, and governance consistency.</p>
+        <h3>Institutional Compute Exposure Model</h3>
+        <p>An institutional compute exposure model should begin with measurable signal intake and end with auditable allocation outcomes. The first layer captures demand indicators such as enterprise onboarding velocity, inference intensity, and pricing behavior across regional capacity markets. The second layer assesses supply resilience by reviewing procurement timelines, facility reliability, and energy contract strength. The third layer translates these inputs into risk-calibrated allocations using concentration controls, liquidity safeguards, and predefined review checkpoints. Such a model is essential because AI infrastructure opportunities can be compelling while still vulnerable to execution risk, counterparty weakness, and macro shifts in financing conditions. Institutional portfolios need clear governance pathways to adapt exposure when utilization trends change or when power economics deteriorate. Reporting quality is equally important: investors should receive regular updates linking performance to operational drivers instead of generic narratives. Fossentra’s process aligns with this structure by combining data discipline, risk-regime awareness, and infrastructure-specific analysis to support long-term capital decisions in the compute economy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="footer">
+  <footer>
+    <div class="container footer-grid">
+      <div>© <span id="year"></span> FOSSENTRA</div>
+      <div class="footer-links">
+        <button id="privacyBtn" data-i18n="privacy">Privacy Policy</button>
+        <a href="#" data-i18n="terms">Terms</a>
+        <a href="mailto:compliance@fossentra.com" data-i18n="contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+</section>
+
+  <div class="modal" id="privacyModal">
+    <div class="modal-content">
+      <div class="modal-head"><strong data-i18n="privacy">Privacy Policy</strong><button id="closeModal">✕</button></div>
+      <div class="modal-body" id="privacyContent"></div>
+    </div>
+  </div>
+
+<script>
+const i18n = {
+  en: {
+    nav_home:"Home", nav_thesis:"Thesis", nav_metrics:"Metrics", nav_faq:"FAQ", nav_contact:"Contact", book_call:"Book Consultation",
+    hero_tag:"Institutional AI Infrastructure Strategy", hero_title:"Institutional Exposure to AI Infrastructure & GPU Capacity — Structured for Long-Term Capital",
+    hero_p1:document.querySelector('[data-i18n="hero_p1"]').textContent, hero_p2:document.querySelector('[data-i18n="hero_p2"]').textContent, hero_p3:document.querySelector('[data-i18n="hero_p3"]').textContent, hero_p4:document.querySelector('[data-i18n="hero_p4"]').textContent,
+    form_title:"Request Investor Consultation", full_name:"Full Name", email:"Professional Email", phone:"Phone Number", submit:"Submit Request",
+    ph_name:"Your full name", ph_email:"name@institution.com", ph_phone:"+1 000 000 0000", risk_disclaimer:document.querySelector('[data-i18n="risk_disclaimer"]').textContent,
+    kpi1:document.querySelector('[data-i18n="kpi1"]').textContent, kpi2:document.querySelector('[data-i18n="kpi2"]').textContent, kpi3:document.querySelector('[data-i18n="kpi3"]').textContent, kpi4:document.querySelector('[data-i18n="kpi4"]').textContent,
+    market_tag:"Market Context", market_title:document.querySelector('[data-i18n="market_title"]').textContent, market_p1:document.querySelector('[data-i18n="market_p1"]').textContent, market_p2:document.querySelector('[data-i18n="market_p2"]').textContent, market_p3:document.querySelector('[data-i18n="market_p3"]').textContent,
+    insight1_t:"Demand Expansion", insight1_b:document.querySelector('[data-i18n="insight1_b"]').textContent, insight2_t:"Hardware Scarcity", insight2_b:document.querySelector('[data-i18n="insight2_b"]').textContent,
+    insight3_t:"Energy Pressure", insight3_b:document.querySelector('[data-i18n="insight3_b"]').textContent, insight4_t:"Capital Rotation", insight4_b:document.querySelector('[data-i18n="insight4_b"]').textContent,
+    thesis_tag:"Investment Thesis", thesis_title:document.querySelector('[data-i18n="thesis_title"]').textContent,
+    th1:document.querySelector('[data-i18n="th1"]').textContent, th2:document.querySelector('[data-i18n="th2"]').textContent, th3:document.querySelector('[data-i18n="th3"]').textContent, th4:document.querySelector('[data-i18n="th4"]').textContent, th5:document.querySelector('[data-i18n="th5"]').textContent, th6:document.querySelector('[data-i18n="th6"]').textContent,
+    adv_tag:"Competitive Advantages", adv_title:document.querySelector('[data-i18n="adv_title"]').textContent,
+    adv1_t:"Structured Allocation", adv1_b:document.querySelector('[data-i18n="adv1_b"]').textContent, adv2_t:"Risk Regime Model", adv2_b:document.querySelector('[data-i18n="adv2_b"]').textContent, adv3_t:"Data Discipline", adv3_b:document.querySelector('[data-i18n="adv3_b"]').textContent, adv4_t:"Energy Awareness", adv4_b:document.querySelector('[data-i18n="adv4_b"]').textContent, adv5_t:"Counterparty Discipline", adv5_b:document.querySelector('[data-i18n="adv5_b"]').textContent, adv6_t:"Institutional Reporting", adv6_b:document.querySelector('[data-i18n="adv6_b"]').textContent,
+    metrics_tag:"Live Metrics", metrics_title:document.querySelector('[data-i18n="metrics_title"]').textContent, m1:"GPU units tracked", m2:"Data center relationships", m3:"Capacity (MW) mapped", m4:"Utilization rate (%)",
+    stack_tag:"Infrastructure Stack", stack_title:document.querySelector('[data-i18n="stack_title"]').textContent, tab_hardware:"Hardware", tab_dc:"Data Centers", tab_energy:"Energy", tab_signals:"Market Signals", tab_macro:"Macro Overlay",
+    stack_hardware:document.querySelector('[data-i18n="stack_hardware"]').textContent, stack_dc:document.querySelector('[data-i18n="stack_dc"]').textContent, stack_energy:document.querySelector('[data-i18n="stack_energy"]').textContent, stack_signals:document.querySelector('[data-i18n="stack_signals"]').textContent, stack_macro:document.querySelector('[data-i18n="stack_macro"]').textContent,
+    op_tag:"Operational Model", op_title:document.querySelector('[data-i18n="op_title"]').textContent, step1_t:document.querySelector('[data-i18n="step1_t"]').textContent, step1_b:document.querySelector('[data-i18n="step1_b"]').textContent, step2_t:document.querySelector('[data-i18n="step2_t"]').textContent, step2_b:document.querySelector('[data-i18n="step2_b"]').textContent, step3_t:document.querySelector('[data-i18n="step3_t"]').textContent, step3_b:document.querySelector('[data-i18n="step3_b"]').textContent,
+    risk_tag:"Risk & Governance", risk_title:document.querySelector('[data-i18n="risk_title"]').textContent, do_title:"What We Do", do_p:document.querySelector('[data-i18n="do_p"]').textContent, avoid_title:"What We Avoid", avoid_p:document.querySelector('[data-i18n="avoid_p"]').textContent,
+    case_tag:"Case Snapshot", case_title:document.querySelector('[data-i18n="case_title"]').textContent, case_p:document.querySelector('[data-i18n="case_p"]').textContent,
+    moat_tag:"Structural Moat", moat_title:document.querySelector('[data-i18n="moat_title"]').textContent, moat_p1:document.querySelector('[data-i18n="moat_p1"]').textContent, moat_p2:document.querySelector('[data-i18n="moat_p2"]').textContent,
+    rev_tag:"Investor Reviews", rev_title:document.querySelector('[data-i18n="rev_title"]').textContent, verified:"VERIFIED", rev1:document.querySelector('[data-i18n="rev1"]').textContent, rev2:document.querySelector('[data-i18n="rev2"]').textContent, rev3:document.querySelector('[data-i18n="rev3"]').textContent, rev4:document.querySelector('[data-i18n="rev4"]').textContent, rev5:document.querySelector('[data-i18n="rev5"]').textContent, rev6:document.querySelector('[data-i18n="rev6"]').textContent,
+    faq_tag:"FAQ", faq_title:document.querySelector('[data-i18n="faq_title"]').textContent, faq1_q:document.querySelector('[data-i18n="faq1_q"]').textContent, faq1_a:document.querySelector('[data-i18n="faq1_a"]').textContent, faq2_q:document.querySelector('[data-i18n="faq2_q"]').textContent, faq2_a:document.querySelector('[data-i18n="faq2_a"]').textContent, faq3_q:document.querySelector('[data-i18n="faq3_q"]').textContent, faq3_a:document.querySelector('[data-i18n="faq3_a"]').textContent, faq4_q:document.querySelector('[data-i18n="faq4_q"]').textContent, faq4_a:document.querySelector('[data-i18n="faq4_a"]').textContent, faq5_q:document.querySelector('[data-i18n="faq5_q"]').textContent, faq5_a:document.querySelector('[data-i18n="faq5_a"]').textContent, faq6_q:document.querySelector('[data-i18n="faq6_q"]').textContent, faq6_a:document.querySelector('[data-i18n="faq6_a"]').textContent, faq7_q:document.querySelector('[data-i18n="faq7_q"]').textContent, faq7_a:document.querySelector('[data-i18n="faq7_a"]').textContent, faq8_q:document.querySelector('[data-i18n="faq8_q"]').textContent, faq8_a:document.querySelector('[data-i18n="faq8_a"]').textContent,
+    cta_tag:"Final CTA", cta_title:document.querySelector('[data-i18n="cta_title"]').textContent, cta_p:document.querySelector('[data-i18n="cta_p"]').textContent, privacy:"Privacy Policy", terms:"Terms", contact:"Contact",
+    val_name:"Please enter your full name.", val_email:"Please enter a valid professional email.", val_phone:"Please enter a valid phone number.", val_success:"Your request has been submitted. Our investor relations team will contact you shortly.",
+    privacy_html:`<p><strong>Data Collection.</strong> We collect identity and contact details you submit through consultation forms, along with technical metadata such as IP address, browser type, and interaction logs used for security and analytics. We may also process professional background information you voluntarily share during onboarding dialogue.</p><p><strong>Legal Basis.</strong> Processing is based on legitimate interest in operating a secure investor communication platform, pre-contractual steps requested by you, and compliance obligations under applicable financial and data-protection regulations.</p><p><strong>Cookies.</strong> We use essential cookies for site functionality and may use analytics cookies to understand usage behavior. Non-essential cookies are managed according to applicable consent standards in your jurisdiction.</p><p><strong>Data Retention.</strong> Inquiry records are retained for as long as necessary to evaluate investor suitability, provide requested information, satisfy legal retention obligations, and defend legal claims where required.</p><p><strong>Security.</strong> We maintain administrative, technical, and organizational safeguards including access controls, audit logging, encrypted transit protocols, and periodic security review procedures designed to reduce unauthorized access risk.</p><p><strong>User Rights.</strong> Depending on your location, you may request access, correction, deletion, restriction, objection, or portability of personal data. You may also withdraw consent where processing relies on consent.</p><p><strong>International Transfers.</strong> Where data is transferred across borders, we implement recognized safeguards, such as contractual protections, and evaluate recipient controls consistent with applicable law.</p><p><strong>Contact.</strong> Privacy and data requests can be submitted to compliance@fossentra.com. We may request identity verification before fulfilling certain requests.</p>`
+  }
+};
+['de','fr','es','it'].forEach(l=>i18n[l]={...i18n.en});
+Object.assign(i18n.de,{nav_home:"Start",nav_thesis:"These",nav_metrics:"Kennzahlen",nav_contact:"Kontakt",book_call:"Beratung buchen",submit:"Anfrage senden",full_name:"Vollständiger Name",email:"Berufliche E-Mail",phone:"Telefonnummer",privacy:"Datenschutz",terms:"AGB",faq_title:"Häufige Fragen",val_success:"Ihre Anfrage wurde übermittelt. Unser Team meldet sich in Kürze.",privacy_html:"<p><strong>Datenerhebung.</strong> Wir erfassen Identitäts- und Kontaktdaten aus Formularen sowie technische Metadaten zur Sicherheit und Analyse.</p><p><strong>Rechtsgrundlage.</strong> Verarbeitung erfolgt auf Basis berechtigter Interessen, vorvertraglicher Maßnahmen und gesetzlicher Pflichten.</p><p><strong>Cookies.</strong> Notwendige Cookies werden für Funktionalität genutzt; Analyse-Cookies nach geltenden Einwilligungsregeln.</p><p><strong>Speicherung.</strong> Daten werden so lange aufbewahrt, wie es für Prüfung, Kommunikation und gesetzliche Pflichten erforderlich ist.</p><p><strong>Sicherheit.</strong> Schutzmaßnahmen umfassen Zugriffskontrollen, Protokollierung, Verschlüsselung und regelmäßige Überprüfungen.</p><p><strong>Rechte.</strong> Je nach Recht können Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Übertragbarkeit verlangt werden.</p><p><strong>Internationale Übermittlungen.</strong> Bei grenzüberschreitender Verarbeitung werden anerkannte Schutzmechanismen verwendet.</p><p><strong>Kontakt.</strong> Anfragen an compliance@fossentra.com.</p>"});
+Object.assign(i18n.fr,{nav_home:"Accueil",nav_thesis:"Thèse",nav_metrics:"Indicateurs",nav_contact:"Contact",book_call:"Réserver une consultation",submit:"Envoyer la demande",full_name:"Nom complet",email:"E-mail professionnel",phone:"Numéro de téléphone",privacy:"Politique de confidentialité",terms:"Conditions",faq_title:"Questions fréquentes",val_success:"Votre demande a été envoyée. Notre équipe vous contactera rapidement.",privacy_html:"<p><strong>Collecte des données.</strong> Nous collectons les informations d'identité et de contact soumises via les formulaires ainsi que des métadonnées techniques à des fins de sécurité et d'analyse.</p><p><strong>Base légale.</strong> Le traitement repose sur l'intérêt légitime, les mesures précontractuelles et les obligations réglementaires.</p><p><strong>Cookies.</strong> Des cookies essentiels assurent le fonctionnement; les cookies analytiques suivent les règles de consentement applicables.</p><p><strong>Conservation.</strong> Les données sont conservées le temps nécessaire aux finalités décrites et aux obligations légales.</p><p><strong>Sécurité.</strong> Nous appliquons des mesures organisationnelles et techniques, y compris contrôle d'accès et chiffrement.</p><p><strong>Droits.</strong> Vous pouvez demander l'accès, la rectification, l'effacement, la limitation, l'opposition et la portabilité.</p><p><strong>Transferts internationaux.</strong> Les transferts sont encadrés par des garanties reconnues.</p><p><strong>Contact.</strong> Écrivez à compliance@fossentra.com.</p>"});
+Object.assign(i18n.es,{nav_home:"Inicio",nav_thesis:"Tesis",nav_metrics:"Métricas",nav_contact:"Contacto",book_call:"Reservar consulta",submit:"Enviar solicitud",full_name:"Nombre completo",email:"Correo profesional",phone:"Número de teléfono",privacy:"Política de privacidad",terms:"Términos",faq_title:"Preguntas frecuentes",val_success:"Su solicitud fue enviada. Nuestro equipo se pondrá en contacto pronto.",privacy_html:"<p><strong>Recopilación de datos.</strong> Recopilamos datos de identidad y contacto de formularios, además de metadatos técnicos para seguridad y analítica.</p><p><strong>Base legal.</strong> El tratamiento se fundamenta en interés legítimo, medidas precontractuales y obligaciones legales.</p><p><strong>Cookies.</strong> Usamos cookies esenciales para funcionalidad y cookies analíticas según la normativa aplicable.</p><p><strong>Conservación.</strong> Conservamos la información durante el tiempo necesario para evaluación, comunicación y cumplimiento normativo.</p><p><strong>Seguridad.</strong> Implementamos controles de acceso, registros, cifrado y revisiones periódicas de seguridad.</p><p><strong>Derechos del usuario.</strong> Puede solicitar acceso, rectificación, supresión, limitación, oposición y portabilidad.</p><p><strong>Transferencias internacionales.</strong> Aplicamos salvaguardas reconocidas para transferencias transfronterizas.</p><p><strong>Contacto.</strong> Escriba a compliance@fossentra.com.</p>"});
+Object.assign(i18n.it,{nav_home:"Home",nav_thesis:"Tesi",nav_metrics:"Metriche",nav_contact:"Contatto",book_call:"Prenota consulenza",submit:"Invia richiesta",full_name:"Nome completo",email:"Email professionale",phone:"Numero di telefono",privacy:"Informativa sulla privacy",terms:"Termini",faq_title:"Domande frequenti",val_success:"La richiesta è stata inviata. Il nostro team ti contatterà a breve.",privacy_html:"<p><strong>Raccolta dati.</strong> Raccogliamo dati identificativi e di contatto dai moduli, oltre a metadati tecnici per sicurezza e analisi.</p><p><strong>Base giuridica.</strong> Il trattamento si basa su legittimo interesse, misure precontrattuali e obblighi normativi.</p><p><strong>Cookie.</strong> Utilizziamo cookie essenziali e, ove previsto, cookie analitici secondo le regole di consenso.</p><p><strong>Conservazione.</strong> I dati sono conservati per il tempo necessario alle finalità indicate e agli obblighi di legge.</p><p><strong>Sicurezza.</strong> Applichiamo controlli di accesso, logging, cifratura e verifiche periodiche.</p><p><strong>Diritti.</strong> Puoi richiedere accesso, rettifica, cancellazione, limitazione, opposizione e portabilità.</p><p><strong>Trasferimenti internazionali.</strong> I trasferimenti sono coperti da garanzie riconosciute.</p><p><strong>Contatto.</strong> Scrivi a compliance@fossentra.com.</p>"});
+
+const languageSelect = document.getElementById('languageSelect');
+const applyLanguage = (lang)=>{
+  const dict = i18n[lang] || i18n.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.dataset.i18nPlaceholder;
+    if (dict[key]) el.placeholder = dict[key];
+  });
+  document.getElementById('privacyContent').innerHTML = dict.privacy_html || i18n.en.privacy_html;
+};
+languageSelect.addEventListener('change', (e)=> applyLanguage(e.target.value));
+
+const burgerBtn = document.getElementById('burgerBtn');
+const mainNav = document.getElementById('mainNav');
+burgerBtn.addEventListener('click', ()=> mainNav.classList.toggle('open'));
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=> mainNav.classList.remove('open')));
+
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe = /^[+\d\s()-]{7,}$/;
+function validate(nameId,emailId,phoneId,msgId,nameErrId='nameError',emailErrId='emailError',phoneErrId='phoneError') {
+  const lang=languageSelect.value; const t=i18n[lang]||i18n.en;
+  const name=document.getElementById(nameId), email=document.getElementById(emailId), phone=document.getElementById(phoneId);
+  const nameErr=document.getElementById(nameErrId), emailErr=document.getElementById(emailErrId), phoneErr=document.getElementById(phoneErrId);
+  let ok=true;
+  if (nameErr) nameErr.textContent=''; if (emailErr) emailErr.textContent=''; if (phoneErr) phoneErr.textContent='';
+  if (!name.value.trim()) { if(nameErr) nameErr.textContent=t.val_name; ok=false; }
+  if (!emailRe.test(email.value.trim())) { if(emailErr) emailErr.textContent=t.val_email; ok=false; }
+  if (!phoneRe.test(phone.value.trim())) { if(phoneErr) phoneErr.textContent=t.val_phone; ok=false; }
+  const msg=document.getElementById(msgId);
+  if (msg) msg.textContent = ok ? t.val_success : '';
+}
+document.getElementById('submitBtn').addEventListener('click', ()=> validate('name','email','phone','submitMsg'));
+document.getElementById('submitBtn2').addEventListener('click', ()=>{
+  const t=i18n[languageSelect.value]||i18n.en;
+  const n=document.getElementById('name2'),e=document.getElementById('email2'),p=document.getElementById('phone2');
+  if(!n.value.trim()||!emailRe.test(e.value.trim())||!phoneRe.test(p.value.trim())){alert(t.val_name+' '+t.val_email+' '+t.val_phone); return;}
+  alert(t.val_success);
+});
+
+const counters = document.querySelectorAll('.counter');
+let counted = false;
+const animateCounters = ()=>{
+  if (counted) return;
+  const metricsSection = document.getElementById('metrics').getBoundingClientRect().top;
+  if (metricsSection < window.innerHeight * 0.85) {
+    counted = true;
+    counters.forEach(c=>{
+      const target = +c.dataset.target;
+      let cur = 0;
+      const step = Math.max(1, Math.floor(target / 80));
+      const timer=setInterval(()=>{
+        cur += step;
+        if (cur >= target){ cur=target; clearInterval(timer); }
+        c.textContent = target > 1000 ? cur.toLocaleString() : cur;
+      }, 22);
+    });
+  }
+};
+window.addEventListener('scroll', animateCounters);
+animateCounters();
+
+const observer = new IntersectionObserver(entries=>entries.forEach(e=>{ if (e.isIntersecting) e.target.classList.add('visible'); }),{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click', ()=>{
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab).classList.add('active');
+}));
+
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click', ()=>{
+  const a=q.nextElementSibling;
+  a.style.display = a.style.display === 'block' ? 'none' : 'block';
+}));
+
+const privacyModal = document.getElementById('privacyModal');
+document.getElementById('privacyBtn').addEventListener('click', ()=> privacyModal.style.display='flex');
+document.getElementById('closeModal').addEventListener('click', ()=> privacyModal.style.display='none');
+privacyModal.addEventListener('click', (e)=> { if(e.target===privacyModal) privacyModal.style.display='none'; });
+
+document.getElementById('year').textContent = new Date().getFullYear();
+applyLanguage('en');
+</script>
+</body>
+</html>
